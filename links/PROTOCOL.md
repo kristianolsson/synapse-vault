@@ -28,6 +28,7 @@ Whenever a fetched post (by any step above) mainly points to a single external r
 ## Formatting
 
 -   `- [ ] [Title](URL) - *Short summary based on analysis*`
+-   Each link is its own line. When appending, make sure the file ends with a newline first, so the new entry never joins the previous line.
 
 ## Archival
 
