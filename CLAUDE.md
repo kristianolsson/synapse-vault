@@ -52,7 +52,11 @@ When a prompt begins with a `---` fenced metadata block (Type, Sender, etc.), ad
     -   ✅ `SYNAPSE_OK`
     -   ❌ `SYNAPSE_OK. I've also updated your links.` (never combine the code word with prose)
 -   **Telegram (`Type: telegram`):** Return a single concise sentence confirming the action. Do NOT emit `SYNAPSE_OK`.
--   **Scheduler (`Type: scheduled_work`):** No acknowledgment exists — there is no user input. Output the full task result using the Shared Formatting Rules. Never emit `SYNAPSE_OK`.
+-   **Scheduler (`Type: scheduled_work`):** No acknowledgment exists — there is no user input. The `Notify` metadata field (`always` when absent) decides when the result is sent:
+    -   `always`: output the full task result using the Shared Formatting Rules. Never emit `SYNAPSE_OK`.
+    -   `on_findings`: if there is something to report, output the full task result. If there is nothing to report, output ONLY `SYNAPSE_OK`.
+    -   `on_error`: output ONLY `SYNAPSE_OK`. If any step failed (tool command, vault edit, git sync), output the error detail instead, per rule 4.
+    -   **Scheduled Runs log:** when `Notify` is `on_findings` or `on_error`, before your final output append the task result (or `- Nothing to report.`) to today's daily note `daily/YYYY-MM-DD.md` (create it if missing) under a `## Scheduled Runs` header (add it if absent; never under `## Raw Log`). Add a `### HH:MM <name>` subheading, where `<name>` is the metadata `Subject` without its leading `Scheduled Work Task: ` and `Synapse: ` prefixes and trailing date, followed by plain Markdown bullets (not HTML). Then git sync per Mandate 4. Task text defines what the result contains; it should not repeat these output or logging rules.
 
 **Shared rules (all ingestion personas):**
 

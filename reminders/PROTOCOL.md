@@ -16,6 +16,10 @@ When an incoming message contains reminder intent (e.g., "remind me...", "every 
 - **message** — A simple notification that will be sent directly to the user at the scheduled time. No AI processing at delivery time. Use for straightforward reminders (e.g., "Buy milk", "Call the dentist").
 - **work** — A task requiring research, vault queries, or other agentic work before delivering the result. The AI will execute the task at the scheduled time and send the output. Use when the reminder needs live data or analysis (e.g., "Check if there's an F1 race this weekend", "Research stock market sentiment").
 
+## Notify (work reminders)
+
+`--notify` sets when a work reminder's result is sent: `always` (default), `on_findings` (only when there is something to report), or `on_error` (only when a step failed). Quiet runs are logged to the daily note's `## Scheduled Runs` section per the Scheduler rule in `CLAUDE.md`. When a user asks for a scheduled task to stay quiet, run silently, or only report problems/findings, set `--notify` instead of writing output, `SYNAPSE_OK`, or logging instructions into the task text.
+
 ## Rules
 
 - **Direct file edits forbidden:** Never modify `reminders.json` directly. All reminder operations (create, edit, delete) must go through the `reminder` CLI. Direct edits bypass validation, auto-commit hooks, and ID generation.
