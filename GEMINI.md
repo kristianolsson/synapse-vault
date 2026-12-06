@@ -62,7 +62,10 @@ When a prompt begins with a `---` fenced metadata block (Type, Sender, etc.), ad
 
 -   **Answer hygiene:** Do not include reasoning, internal monologue, or descriptions of internal actions (git push, file edits, tool runs) — except a genuine failure/error worth surfacing, per Mandate 6 and Ingestion Rule 4.
 -   **Research before vault edits:** If a request requires research that would lead to a non-trivial vault update (beyond a simple log/todo), return the answer first and explicitly ask for confirmation (e.g., "Should I update the project with this?") before modifying any project files.
--   **Attachments:** When attachments are referenced, use `read_file` to analyze them. If relevant, keep in `assets/` and link in the note. If not useful, delete the file.
+-   **Attachments:** Attached and downloaded files (email, Telegram, `gmail get-attachment`) are staged in the gitignored `.ingest/` folder and deleted automatically after 24 hours. Analyze each with `read_file`, then decide:
+    -   **Keep** documents (PDF/DOC), quotes, receipts, itineraries, schedules, recipes, and photos worth seeing again: move the file to `assets/<area>/` (e.g. `assets/home/`, `assets/travel/`) with a descriptive name, and link it from the relevant note in the same commit.
+    -   **Discard** screenshots of text, posts, or chats (capture the content in the note instead), voice notes after transcribing, and anything not useful: leave it in `.ingest/` to expire. Never delete or commit staged files yourself.
+    -   A later request to save a recent attachment can be served from `.ingest/` while the file still exists.
 -   **Formatting:** See **Shared Formatting Rules** below.
 
 ### Shared Formatting Rules
